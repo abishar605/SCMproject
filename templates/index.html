@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>📦 Inventory Dashboard</h1>
+
+    <div class="form-box">
+        <form action="/add" method="post">
+            <input type="text" name="name" placeholder="Product Name" required>
+            <input type="number" name="quantity" placeholder="Quantity" required>
+            <button type="submit">➕ Add Item</button>
+        </form>
+    </div>
+
+    <div class="inventory-list">
+        {% for item, qty in inventory.items() %}
+            <div class="card">
+                <h3>{{ item }}</h3>
+                <p>Quantity: {{ qty }}</p>
+                <a href="/delete/{{ item }}" class="delete-btn">Delete</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
